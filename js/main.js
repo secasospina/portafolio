@@ -224,3 +224,17 @@ async function cargarProyectos() {
 }
 
 cargarProyectos();
+
+// ===== Botón de los demás cursos =====
+const botonCursos = document.querySelector('.certificaciones__boton');
+const otrosCursos = document.querySelector('#otros-cursos');
+
+botonCursos.addEventListener('click', () => {
+  const abierta = botonCursos.getAttribute('aria-expanded') === 'true';
+
+  otrosCursos.hidden = abierta;
+  botonCursos.setAttribute('aria-expanded', String(!abierta));
+  botonCursos.textContent = abierta
+    ? 'Ver los demás cursos'
+    : 'Ocultar los demás cursos';
+});
