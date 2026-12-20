@@ -1,0 +1,74 @@
+/* Variables */
+:root {
+  --color-fondo: #24292e;
+  --color-medio: #3a424a;
+  --color-acento: #45d0bf;
+  --color-texto: #eef2f3;
+  --color-suave: #b9c3c9;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Archivo', sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Encabezado */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.header__dominio {
+  color: var(--color-acento);
+}
+
+/* Menú */
+.nav__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  list-style: none;
+}
+
+.nav__enlace {
+  display: block;
+  padding: 10px 0;
+  transition: color 0.2s;
+}
+
+.nav__enlace:hover {
+  color: var(--color-acento);
+}
