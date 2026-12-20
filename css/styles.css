@@ -253,13 +253,18 @@ a:focus-visible {
 }
 
 .red__nodo[data-nodo="python"] {
-  left: 10%;
-  top: 40%;
+  left: 28%;
+  top: 54%;
 }
 
 .red__nodo[data-nodo="postgresql"] {
-  left: 17%;
-  top: 63%;
+  left: 14%;
+  top: 68%;
+}
+
+.red__nodo[data-nodo="mongodb"] {
+  left: 26%;
+  top: 95%;
 }
 
 .red__nodo[data-nodo="azure"] {
@@ -279,7 +284,7 @@ a:focus-visible {
 
 .red__nodo[data-nodo="javascript"] {
   left: 16%;
-  top: 88%;
+  top: 84%;
 }
 
 .red__nodo[data-nodo="nodejs"] {
@@ -293,14 +298,16 @@ a:focus-visible {
 }
 
 .red__nodo[data-nodo="express"] {
-  left: 48%;
-  top: 97%;
+  left: 52%;
+  top: 95%;
 }
 
 /* Celular */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .red {
-    height: 460px;
+    max-width: 432px;
+    height: 520px;
+    margin: 0 auto;
   }
 
   .red__nodo {
@@ -310,5 +317,23 @@ a:focus-visible {
 
   .red__nodo--area {
     font-size: 16px;
+  }
+
+  .red__nodo[data-nodo="python"] {
+    left: 30%;
+    top: 64%;
+  }
+
+  .red__nodo[data-nodo="postgresql"] {
+    left: 16%;
+    top: 74%;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+  .red__nodo {
+    padding: 0 6px;
+    font-size: 12px;
   }
 }
