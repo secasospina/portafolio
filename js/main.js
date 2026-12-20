@@ -51,12 +51,10 @@ const descripciones = {
   azure:
     'Administración de recursos en la nube y gestión de proyectos con Azure DevOps.',
   aws: 'Fundamentos de cómputo, almacenamiento y servicios en la nube.',
-  kubernetes:
-    'Despliegue y orquestación de aplicaciones en contenedores.',
+  kubernetes: 'Despliegue y orquestación de aplicaciones en contenedores.',
 
   // Desarrollo
-  javascript:
-    'Lógica e interactividad en el navegador y en el servidor.',
+  javascript: 'Lógica e interactividad en el navegador y en el servidor.',
   nodejs: 'Desarrollo de backend y APIs con JavaScript.',
   nestjs: 'APIs con arquitectura modular y TypeScript.',
   express: 'APIs REST con rutas, validaciones y manejo de errores.',
@@ -155,3 +153,74 @@ red.addEventListener('mouseleave', () => activar('foto'));
 window.addEventListener('resize', dibujarLineas);
 
 activar('foto');
+
+// ===== Proyectos desde GitHub =====
+const USUARIO_GITHUB = 'secasospina';
+const ETIQUETA = 'portafolio';
+
+const estadoProyectos = document.querySelector('.proyectos__estado');
+const listaProyectos = document.querySelector('.proyectos__lista');
+const plantilla = document.querySelector('#plantilla-proyecto');
+
+// Convierte "Gestor_De_Tareas" en "Gestor De Tareas"
+function formatearNombre(nombre) {
+  return nombre
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, (letra) => letra.toUpperCase());
+}
+
+// Crea la tarjeta de un repositorio a partir del molde
+function crearTarjeta(repo) {
+  const tarjeta = plantilla.content.cloneNode(true);
+
+  tarjeta.querySelector('.proyecto__nombre').textContent = formatearNombre(
+    repo.name
+  );
+  tarjeta.querySelector('.proyecto__descripcion').textContent =
+    repo.description ?? '';
+
+  const tecnologias = tarjeta.querySelector('.proyecto__tecnologias');
+  repo.topics
+    .filter((tema) => tema !== ETIQUETA)
+    .forEach((tema) => {
+      const item = document.createElement('li');
+      item.textContent = tema;
+      tecnologias.append(item);
+    });
+
+  const demo = tarjeta.querySelector('.proyecto__demo');
+  if (repo.homepage) {
+    demo.href = repo.homepage;
+  } else {
+    demo.remove();
+  }
+
+  tarjeta.querySelector('.proyecto__codigo').href = repo.html_url;
+  return tarjeta;
+}
+
+// Pide los repositorios a GitHub y muestra los que tienen la etiqueta
+async function cargarProyectos() {
+  try {
+    const respuesta = await fetch(
+      `https://api.github.com/users/${USUARIO_GITHUB}/repos?per_page=100&sort=pushed`
+    );
+    if (!respuesta.ok) {
+      throw new Error(`GitHub respondió con el código ${respuesta.status}`);
+    }
+
+    const repos = await respuesta.json();
+    const proyectos = repos.filter(
+      (repo) => repo.topics.includes(ETIQUETA) && !repo.archived
+    );
+
+    proyectos.forEach((repo) => listaProyectos.append(crearTarjeta(repo)));
+    estadoProyectos.textContent = '';
+  } catch (error) {
+    console.error(error);
+    estadoProyectos.textContent =
+      'No se pudieron cargar los proyectos en este momento. Puedes verlos en GitHub.';
+  }
+}
+
+cargarProyectos();

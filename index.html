@@ -170,6 +170,28 @@
           </dl>
         </div>
       </section>
+      <section id="proyectos" class="proyectos">
+        <h2 class="seccion__titulo">Proyectos</h2>
+
+        <p class="proyectos__estado" aria-live="polite">Cargando proyectos…</p>
+        <ul class="proyectos__lista"></ul>
+
+        <a class="proyectos__mas" href="https://github.com/secasospina">
+          Ver todo mi trabajo en GitHub
+        </a>
+
+        <template id="plantilla-proyecto">
+          <li class="proyecto">
+            <h3 class="proyecto__nombre"></h3>
+            <p class="proyecto__descripcion"></p>
+            <ul class="proyecto__tecnologias"></ul>
+            <div class="proyecto__enlaces">
+              <a class="boton proyecto__demo">Ver demo</a>
+              <a class="boton boton--borde proyecto__codigo">Ver código</a>
+            </div>
+          </li>
+        </template>
+      </section>
     </main>
     <footer></footer>
   </body>
