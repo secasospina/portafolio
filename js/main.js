@@ -2,7 +2,8 @@
 const red = document.querySelector('.red');
 const lienzo = red.querySelector('.red__lineas');
 const nodos = red.querySelectorAll('.red__nodo');
-const texto = document.querySelector('.red__texto');
+const titulo = document.querySelector('.red__titulo');
+const detalle = document.querySelector('.red__detalle');
 
 // Qué punto está unido con cuál
 const conexiones = [
@@ -25,6 +26,52 @@ const conexiones = [
   ['desarrollo', 'python'],
 ];
 
+// Frase que aparece al activar cada punto
+const descripciones = {
+  foto: 'Uno datos, nube y desarrollo para construir soluciones completas. Pasa por cada punto para conocer más.',
+
+  // Áreas
+  datos:
+    'Convierto información en indicadores y análisis que apoyan la toma de decisiones.',
+  nube: 'Administro recursos y despliego aplicaciones en entornos cloud.',
+  desarrollo:
+    'Construyo aplicaciones web completas, desde la base de datos hasta la interfaz.',
+
+  // Datos
+  powerbi:
+    'Modelado de datos y tableros interactivos para el seguimiento de indicadores.',
+  sqlserver:
+    'Consultas, administración y optimización de bases de datos relacionales.',
+  python:
+    'Análisis, limpieza y visualización de datos, y apoyo en el desarrollo de soluciones.',
+  postgresql:
+    'Diseño de bases de datos relacionales, consultas y relaciones entre tablas.',
+
+  // Nube
+  azure:
+    'Administración de recursos en la nube y gestión de proyectos con Azure DevOps.',
+  aws: 'Fundamentos de cómputo, almacenamiento y servicios en la nube.',
+  kubernetes:
+    'Despliegue y orquestación de aplicaciones en contenedores.',
+
+  // Desarrollo
+  javascript:
+    'Lógica e interactividad en el navegador y en el servidor.',
+  nodejs: 'Desarrollo de backend y APIs con JavaScript.',
+  nestjs: 'APIs con arquitectura modular y TypeScript.',
+  express: 'APIs REST con rutas, validaciones y manejo de errores.',
+  mongodb:
+    'Bases de datos NoSQL orientadas a documentos para aplicaciones web.',
+};
+
+// Punto que está activo en este momento
+let activo = 'foto';
+
+// Lee un color guardado en las variables del CSS
+function leerColor(variable) {
+  return getComputedStyle(document.documentElement).getPropertyValue(variable);
+}
+
 // Busca el elemento de un punto por su nombre
 function buscarPunto(nombre) {
   if (nombre === 'foto') {
@@ -43,7 +90,14 @@ function obtenerCentro(elemento) {
   };
 }
 
-// Dibuja todas las líneas en el lienzo
+// Devuelve los nombres de los puntos unidos a uno
+function obtenerVecinos(nombre) {
+  return conexiones
+    .filter((pareja) => pareja.includes(nombre))
+    .map(([desde, hasta]) => (desde === nombre ? hasta : desde));
+}
+
+// Dibuja todas las líneas; las del punto activo, en turquesa
 function dibujarLineas() {
   const escala = window.devicePixelRatio || 1;
   lienzo.width = red.clientWidth * escala;
@@ -51,14 +105,16 @@ function dibujarLineas() {
 
   const pincel = lienzo.getContext('2d');
   pincel.scale(escala, escala);
-  pincel.lineWidth = 1.5;
-  pincel.strokeStyle = getComputedStyle(
-    document.documentElement
-  ).getPropertyValue('--color-linea');
 
   conexiones.forEach(([desde, hasta]) => {
+    const encendida = desde === activo || hasta === activo;
     const inicio = obtenerCentro(buscarPunto(desde));
     const fin = obtenerCentro(buscarPunto(hasta));
+
+    pincel.strokeStyle = leerColor(
+      encendida ? '--color-acento' : '--color-linea'
+    );
+    pincel.lineWidth = encendida ? 2.5 : 1.5;
     pincel.beginPath();
     pincel.moveTo(inicio.x, inicio.y);
     pincel.lineTo(fin.x, fin.y);
@@ -66,5 +122,36 @@ function dibujarLineas() {
   });
 }
 
-dibujarLineas();
+// Activa un punto: cambia colores, líneas y frase
+function activar(nombre) {
+  activo = nombre;
+  const vecinos = obtenerVecinos(nombre);
+
+  nodos.forEach((nodo) => {
+    const id = nodo.dataset.nodo;
+    nodo.classList.toggle('red__nodo--activo', id === nombre);
+    nodo.classList.toggle('red__nodo--cerca', vecinos.includes(id));
+  });
+
+  titulo.textContent =
+    nombre === 'foto' ? '' : `${buscarPunto(nombre).textContent.trim()}: `;
+  detalle.textContent = descripciones[nombre];
+  dibujarLineas();
+}
+
+const foto = buscarPunto('foto');
+foto.addEventListener('mouseenter', () => activar('foto'));
+foto.addEventListener('click', () => activar('foto'));
+
+// Eventos
+nodos.forEach((nodo) => {
+  const nombre = nodo.dataset.nodo;
+  nodo.addEventListener('mouseenter', () => activar(nombre));
+  nodo.addEventListener('focus', () => activar(nombre));
+  nodo.addEventListener('click', () => activar(nombre));
+});
+
+red.addEventListener('mouseleave', () => activar('foto'));
 window.addEventListener('resize', dibujarLineas);
+
+activar('foto');
