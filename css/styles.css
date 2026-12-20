@@ -16,6 +16,16 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--color-fondo);
   color: var(--color-texto);
@@ -153,6 +163,63 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+/* Títulos de sección */
+.seccion__titulo {
+  margin-bottom: 40px;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Sobre mí */
+.sobre-mi {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 80px 24px;
+  border-top: 1px solid var(--color-medio);
+}
+
+.sobre-mi__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 80px;
+}
+
+.sobre-mi__texto {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 68ch;
+  font-size: 18px;
+}
+
+.sobre-mi__datos {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+}
+
+.sobre-mi__datos div {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-medio);
+}
+
+.sobre-mi__datos div:first-child {
+  padding-top: 0;
+}
+
+.sobre-mi__datos dt {
+  color: var(--color-suave);
+  font-size: 15px;
+}
+
+.sobre-mi__datos dd {
+  font-size: 18px;
+  font-weight: 600;
 }
 
 /* Red de la portada */
