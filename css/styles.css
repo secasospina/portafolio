@@ -5,6 +5,8 @@
   --color-acento: #45d0bf;
   --color-texto: #eef2f3;
   --color-suave: #b9c3c9;
+  --color-linea: #76838d;
+  --ancho-maximo: 1160px;
 }
 
 /* Base */
@@ -38,7 +40,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  max-width: 1160px;
+  max-width: var(--ancho-maximo);
   margin: 0 auto;
   padding: 20px 24px;
 }
@@ -71,4 +73,67 @@ a:focus-visible {
 
 .nav__enlace:hover {
   color: var(--color-acento);
+}
+
+/* Botones */
+.boton {
+  padding: 11px 22px;
+  border: 2px solid var(--color-acento);
+  border-radius: 4px;
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.boton:hover {
+  background-color: transparent;
+  color: var(--color-acento);
+}
+
+.boton--borde {
+  border-color: var(--color-linea);
+  background-color: transparent;
+  color: var(--color-texto);
+}
+
+.boton--borde:hover {
+  border-color: var(--color-acento);
+}
+
+/* Portada */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+}
+
+.inicio__nombre {
+  max-width: 9ch;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.inicio__cargos {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.inicio__frase {
+  max-width: 46ch;
+  color: var(--color-suave);
+  font-size: 17px;
+}
+
+.inicio__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
