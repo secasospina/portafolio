@@ -36,19 +36,95 @@
     </header>
     <main>
       <section id="inicio" class="inicio">
-        <h1 class="inicio__nombre">Sebastián Castaño Ospina</h1>
-        <p class="inicio__cargos">
-          Ingeniero de Sistemas<br />
-          Desarrollador Full Stack<br />
-          Máster en Visual Analytics y Big Data (en curso)
-        </p>
-        <p class="inicio__frase">
-          Conecto desarrollo, nube y datos para convertir procesos en
-          herramientas útiles.
-        </p>
-        <div class="inicio__botones">
-          <a class="boton" href="#proyectos">Ver proyectos</a>
-          <a class="boton boton--borde" href="#">Descargar CV</a>
+        <div class="inicio__texto">
+          <h1 class="inicio__nombre">Sebastián Castaño Ospina</h1>
+          <p class="inicio__cargos">
+            Ingeniero de Sistemas<br />
+            Desarrollador Full Stack<br />
+            Máster en Visual Analytics y Big Data (en curso)
+          </p>
+          <p class="inicio__frase">
+            Conecto desarrollo, nube y datos para convertir procesos en
+            herramientas útiles.
+          </p>
+          <div class="inicio__botones">
+            <a class="boton" href="#proyectos">Ver proyectos</a>
+            <a class="boton boton--borde" href="#">Descargar CV</a>
+          </div>
+        </div>
+
+        <div class="inicio__red">
+          <div class="red">
+            <canvas class="red__lineas" aria-hidden="true"></canvas>
+            <img
+              class="red__foto"
+              src="assets/img/foto.jpg"
+              alt="Foto de Sebastián Castaño Ospina"
+              width="800"
+              height="800"
+            />
+
+            <!-- Áreas -->
+            <button
+              class="red__nodo red__nodo--area"
+              type="button"
+              data-nodo="datos"
+            >
+              Datos
+            </button>
+            <button
+              class="red__nodo red__nodo--area"
+              type="button"
+              data-nodo="nube"
+            >
+              Nube
+            </button>
+            <button
+              class="red__nodo red__nodo--area"
+              type="button"
+              data-nodo="desarrollo"
+            >
+              Desarrollo
+            </button>
+
+            <!-- Datos -->
+            <button class="red__nodo" type="button" data-nodo="powerbi">
+              Power BI
+            </button>
+            <button class="red__nodo" type="button" data-nodo="sqlserver">
+              SQL Server
+            </button>
+            <button class="red__nodo" type="button" data-nodo="python">
+              Python
+            </button>
+            <button class="red__nodo" type="button" data-nodo="postgresql">
+              PostgreSQL
+            </button>
+
+            <!-- Nube -->
+            <button class="red__nodo" type="button" data-nodo="azure">
+              Azure
+            </button>
+            <button class="red__nodo" type="button" data-nodo="aws">AWS</button>
+            <button class="red__nodo" type="button" data-nodo="kubernetes">
+              Kubernetes
+            </button>
+
+            <!-- Desarrollo -->
+            <button class="red__nodo" type="button" data-nodo="javascript">
+              JavaScript
+            </button>
+            <button class="red__nodo" type="button" data-nodo="nodejs">
+              Node.js
+            </button>
+            <button class="red__nodo" type="button" data-nodo="nestjs">
+              NestJS
+            </button>
+            <button class="red__nodo" type="button" data-nodo="express">
+              Express
+            </button>
+          </div>
+          <p class="red__texto" aria-live="polite"></p>
         </div>
       </section>
     </main>

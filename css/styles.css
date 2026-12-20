@@ -104,12 +104,29 @@ a:focus-visible {
 /* Portada */
 .inicio {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
   max-width: var(--ancho-maximo);
   margin: 0 auto;
   padding: 48px 24px 88px;
+}
+
+.inicio__texto {
+  display: flex;
+  flex: 1 1 400px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  min-width: 0;
+}
+
+.inicio__red {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
 .inicio__nombre {
@@ -136,4 +153,162 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+/* Red de la portada */
+.red {
+  position: relative;
+  width: 100%;
+  height: 540px;
+}
+
+.red__lineas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.red__foto {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 26%;
+  min-width: 108px;
+  max-width: 144px;
+  height: auto;
+  border: 3px solid var(--color-acento);
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+}
+
+.red__nodo {
+  position: absolute;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--color-fondo);
+  color: var(--color-suave);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.red__nodo--area {
+  background-color: var(--color-medio);
+  color: var(--color-texto);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.red__nodo--cerca {
+  color: var(--color-texto);
+}
+
+.red__nodo--activo {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.red__nodo:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.red__texto {
+  min-height: 52px;
+  color: var(--color-suave);
+  font-size: 16px;
+}
+
+/* Posición de cada punto, en porcentaje del contenedor */
+.red__nodo[data-nodo="datos"] {
+  left: 24%;
+  top: 22%;
+}
+
+.red__nodo[data-nodo="nube"] {
+  left: 80%;
+  top: 28%;
+}
+
+.red__nodo[data-nodo="desarrollo"] {
+  left: 50%;
+  top: 80%;
+}
+
+.red__nodo[data-nodo="powerbi"] {
+  left: 11%;
+  top: 6%;
+}
+
+.red__nodo[data-nodo="sqlserver"] {
+  left: 42%;
+  top: 5%;
+}
+
+.red__nodo[data-nodo="python"] {
+  left: 10%;
+  top: 40%;
+}
+
+.red__nodo[data-nodo="postgresql"] {
+  left: 17%;
+  top: 63%;
+}
+
+.red__nodo[data-nodo="azure"] {
+  left: 68%;
+  top: 8%;
+}
+
+.red__nodo[data-nodo="aws"] {
+  left: 92%;
+  top: 10%;
+}
+
+.red__nodo[data-nodo="kubernetes"] {
+  left: 86%;
+  top: 52%;
+}
+
+.red__nodo[data-nodo="javascript"] {
+  left: 16%;
+  top: 88%;
+}
+
+.red__nodo[data-nodo="nodejs"] {
+  left: 80%;
+  top: 71%;
+}
+
+.red__nodo[data-nodo="nestjs"] {
+  left: 78%;
+  top: 91%;
+}
+
+.red__nodo[data-nodo="express"] {
+  left: 48%;
+  top: 97%;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  .red {
+    height: 460px;
+  }
+
+  .red__nodo {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .red__nodo--area {
+    font-size: 16px;
+  }
 }
