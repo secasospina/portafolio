@@ -9,6 +9,7 @@
   --color-linea: #76838d;
   --color-sobre: #1b2024;
   --color-alterno: #2c3238;
+  --color-sombra: rgba(0, 0, 0, 0.35);
   --color-error: #ff9b9b;
   --ancho-maximo: 1160px;
 }
@@ -24,6 +25,7 @@
   --color-linea: #8a979f;
   --color-sobre: #e6ecee;
   --color-alterno: #edf2f4;
+  --color-sombra: rgba(36, 41, 46, 0.12);
   --color-error: #b42318;
 }
 
@@ -45,6 +47,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-fondo);
   color: var(--color-texto);
   font-family: 'Archivo', sans-serif;
@@ -61,16 +64,58 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* Encabezado */
+/* Íconos (los dibujos viven en el <svg class="iconos"> al inicio del body) */
+.iconos {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icono {
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.contacto__enlaces a,
+.proyecto__codigo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Encabezado: franja a todo el ancho con el contenido centrado */
 .header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  max-width: var(--ancho-maximo);
-  margin: 0 auto;
-  padding: 20px 24px;
+  padding: 16px max(24px, calc((100% - var(--ancho-maximo)) / 2 + 24px));
+  border-bottom: 1px solid var(--color-medio);
+  background-color: var(--color-sobre);
+  transition: box-shadow 0.25s;
+}
+
+/* En pantallas grandes el menú se queda fijo arriba */
+@media (min-width: 861px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: color-mix(in srgb, var(--color-sobre) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* La clase la pone el JavaScript cuando la página baja */
+.header--scroll {
+  box-shadow: 0 8px 24px var(--color-sombra);
 }
 
 .header__logo {
@@ -93,7 +138,7 @@ a:focus-visible {
   width: 44px;
   height: 44px;
   border: 1px solid var(--color-linea);
-  border-radius: 4px;
+  border-radius: 8px;
   background-color: transparent;
   color: var(--color-texto);
   cursor: pointer;
@@ -147,20 +192,45 @@ a:focus-visible {
   color: var(--color-acento);
 }
 
+/* Línea turquesa que crece debajo del enlace */
+.nav__enlace {
+  position: relative;
+}
+
+.nav__enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.nav__enlace:hover::after {
+  transform: scaleX(1);
+}
+
 /* Botones */
 .boton {
   padding: 11px 22px;
   border: 2px solid var(--color-acento);
-  border-radius: 4px;
+  border-radius: 6px;
   background-color: var(--color-acento);
   color: var(--color-fondo);
   font-weight: 700;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .boton:hover {
   background-color: transparent;
   color: var(--color-acento);
+  box-shadow: 0 6px 16px var(--color-sombra);
+  transform: translateY(-2px);
 }
 
 .boton--borde {
@@ -175,6 +245,8 @@ a:focus-visible {
 
 /* Portada */
 .inicio {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -182,6 +254,26 @@ a:focus-visible {
   max-width: var(--ancho-maximo);
   margin: 0 auto;
   padding: 48px 24px 88px;
+}
+
+/* Fondo de la portada: cuadrícula que se desvanece y un brillo turquesa detrás de la red */
+.inicio::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-image:
+    radial-gradient(
+      circle at 72% 42%,
+      color-mix(in srgb, var(--color-acento) 14%, transparent),
+      transparent 38%
+    ),
+    linear-gradient(var(--color-medio) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-medio) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+  opacity: 0.55;
 }
 
 .inicio__texto {
@@ -234,6 +326,17 @@ a:focus-visible {
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
+}
+
+/* Raya turquesa corta debajo de cada título */
+.seccion__titulo::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background-color: var(--color-acento);
 }
 
 /* Sobre mí */
@@ -324,20 +427,73 @@ a:focus-visible {
 }
 
 .proyecto {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 28px;
+  overflow: hidden;
   border: 1px solid var(--color-medio);
-  border-radius: 4px;
-  transition: border-color 0.2s;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--color-medio) 22%, var(--color-fondo));
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
-.proyecto:hover {
-  border-color: var(--color-linea);
+/* Línea turquesa arriba de la tarjeta (proyectos y certificaciones) */
+.proyecto::before,
+.grupo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-acento), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+/* Brillo suave que entra desde arriba */
+.proyecto::after,
+.grupo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 0%,
+    color-mix(in srgb, var(--color-acento) 12%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.proyecto:hover,
+.proyecto:focus-within,
+.grupo:hover {
+  border-color: color-mix(in srgb, var(--color-acento) 55%, var(--color-medio));
+  box-shadow: 0 18px 40px var(--color-sombra);
+  transform: translateY(-6px);
+}
+
+.proyecto:hover::before,
+.proyecto:focus-within::before,
+.grupo:hover::before {
+  transform: scaleX(1);
+}
+
+.proyecto:hover::after,
+.proyecto:focus-within::after,
+.grupo:hover::after {
+  opacity: 1;
+}
+
+.proyecto:hover .proyecto__nombre {
+  color: var(--color-acento);
 }
 
 .proyecto__nombre {
+  transition: color 0.3s;
   font-size: 23px;
   font-weight: 700;
   line-height: 1.25;
@@ -356,7 +512,7 @@ a:focus-visible {
 
 .proyecto__tecnologias li {
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: 6px;
   background-color: var(--color-medio);
   font-size: 14px;
 }
@@ -380,34 +536,105 @@ a:focus-visible {
   background-color: var(--color-alterno);
 }
 
+/* Línea de tiempo: una línea vertical con un punto por trabajo */
 .experiencia__lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 40px;
   list-style: none;
 }
 
+.experiencia__lista::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(var(--color-acento), var(--color-medio));
+}
+
 .trabajo {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 40px;
-  padding: 28px 0;
-  border-top: 1px solid var(--color-medio);
+  gap: 12px 40px;
 }
 
-.trabajo:first-child {
-  border-top: 2px solid var(--color-texto);
+/* Punto sobre la línea */
+.trabajo::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: -40px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--color-acento);
+  border-radius: 50%;
+  background-color: var(--color-alterno);
 }
 
-.trabajo:last-child {
-  padding-bottom: 0;
+/* Trabajo actual: punto relleno con brillo */
+.trabajo--actual::before {
+  background-color: var(--color-acento);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-acento) 22%, transparent);
 }
 
 .trabajo__fecha {
-  flex: 0 0 210px;
-  font-weight: 600;
+  flex: 0 0 190px;
+  padding-top: 24px;
+  color: var(--color-acento);
+  font-weight: 700;
 }
 
+/* Distintivo "Actual" debajo de la fecha */
+.trabajo--actual .trabajo__fecha::after {
+  content: 'Actual';
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-acento) 16%, transparent);
+  font-size: 13px;
+}
+
+/* Cada trabajo en su tarjeta */
 .trabajo__detalle {
   flex: 1 1 480px;
   min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-medio);
+  border-radius: 10px;
+  background-color: var(--color-fondo);
+  box-shadow: 0 8px 24px var(--color-sombra);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.trabajo__detalle:hover {
+  border-color: color-mix(in srgb, var(--color-acento) 55%, var(--color-medio));
+  transform: translateX(4px);
+}
+
+@media (max-width: 520px) {
+  .experiencia__lista {
+    padding-left: 28px;
+  }
+
+  .trabajo::before {
+    left: -28px;
+    top: 2px;
+  }
+
+  .trabajo__fecha {
+    padding-top: 0;
+  }
+
+  .trabajo__detalle {
+    padding: 20px;
+  }
 }
 
 .trabajo__empresa {
@@ -453,14 +680,21 @@ a:focus-visible {
 .certificaciones__grupos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 40px 48px;
+  gap: 24px;
   width: 100%;
 }
 
 .grupo {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid var(--color-medio);
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--color-medio) 22%, var(--color-fondo));
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .grupo__titulo {
@@ -581,11 +815,12 @@ a:focus-visible {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--color-linea);
-  border-radius: 4px;
-  background-color: transparent;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--color-medio) 22%, var(--color-fondo));
   color: var(--color-texto);
   font: inherit;
   font-weight: 400;
+  transition: border-color 0.2s;
 }
 
 .formulario__campo textarea {
@@ -666,7 +901,9 @@ a:focus-visible {
 }
 
 .pie__enlaces a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 10px 0;
   color: var(--color-suave);
   transition: color 0.2s;
@@ -699,7 +936,7 @@ a:focus-visible {
   max-width: 144px;
   height: auto;
   border: 3px solid var(--color-acento);
-  border-radius: 4px;
+  border-radius: 10px;
   transform: translate(-50%, -50%);
 }
 
@@ -708,8 +945,8 @@ a:focus-visible {
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 4px;
-  background-color: var(--color-fondo);
+  border-radius: 6px;
+  background-color: transparent;
   color: var(--color-suave);
   font: inherit;
   font-size: 15px;
@@ -717,7 +954,7 @@ a:focus-visible {
   white-space: nowrap;
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
 }
 
 .red__nodo--area {
@@ -734,6 +971,23 @@ a:focus-visible {
 .red__nodo--activo {
   background-color: var(--color-acento);
   color: var(--color-fondo);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-acento) 55%, transparent);
+}
+
+/* Brillo de la foto que "respira" */
+.red__foto {
+  animation: brillo 3.2s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  0%,
+  100% {
+    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-acento) 22%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 34px 6px color-mix(in srgb, var(--color-acento) 42%, transparent);
+  }
 }
 
 .red__nodo:focus-visible {
@@ -870,5 +1124,37 @@ a:focus-visible {
   .red__nodo {
     padding: 0 6px;
     font-size: 12px;
+  }
+}
+
+/* Aparición al hacer scroll (las clases las pone el JavaScript) */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.revelar--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Menos movimiento: va al final para que gane sobre las reglas anteriores */
+@media (prefers-reduced-motion: reduce) {
+  .boton:hover,
+  .proyecto:hover,
+  .proyecto:focus-within,
+  .grupo:hover,
+  .trabajo__detalle:hover {
+    transform: none;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .red__foto {
+    animation: none;
   }
 }

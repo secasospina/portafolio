@@ -78,14 +78,27 @@ function buscarPunto(nombre) {
   return red.querySelector(`[data-nodo="${nombre}"]`);
 }
 
-// Calcula el centro de un elemento, medido desde la esquina de la red
-function obtenerCentro(elemento) {
+// Calcula el centro y el tamaño de un elemento, medidos desde la esquina de la red
+function obtenerCaja(elemento) {
   const caja = elemento.getBoundingClientRect();
   const base = red.getBoundingClientRect();
   return {
     x: caja.left + caja.width / 2 - base.left,
     y: caja.top + caja.height / 2 - base.top,
+    ancho: caja.width / 2,
+    alto: caja.height / 2,
   };
+}
+
+// Punto del borde de una caja en dirección a otro punto (para que la línea no tape el texto)
+function puntoEnBorde(caja, haciaX, haciaY) {
+  const dx = haciaX - caja.x;
+  const dy = haciaY - caja.y;
+  const t = Math.min(
+    dx === 0 ? Infinity : caja.ancho / Math.abs(dx),
+    dy === 0 ? Infinity : caja.alto / Math.abs(dy)
+  );
+  return { x: caja.x + dx * Math.min(t, 1), y: caja.y + dy * Math.min(t, 1) };
 }
 
 // Devuelve los nombres de los puntos unidos a uno
@@ -95,29 +108,115 @@ function obtenerVecinos(nombre) {
     .map(([desde, hasta]) => (desde === nombre ? hasta : desde));
 }
 
-// Dibuja todas las líneas; las del punto activo, en turquesa
-function dibujarLineas() {
+// ===== Animación de la red =====
+const reducirMovimiento = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+const AREAS = ['datos', 'nube', 'desarrollo'];
+const pincel = lienzo.getContext('2d');
+const inicioEntrada = performance.now();
+
+// Limita un valor entre 0 y 1, y lo suaviza para que frene al final
+const limitar = (valor) => Math.min(Math.max(valor, 0), 1);
+const suavizar = (avance) => 1 - Math.pow(1 - avance, 3);
+
+// Cuándo empieza a dibujarse cada línea en la entrada (en milisegundos)
+function retrasoLinea(indice, desde) {
+  return desde === 'foto' ? 0 : 520 + indice * 45;
+}
+
+// Cada punto aparece cuando le llega su primera línea
+const retrasoPunto = {};
+conexiones.forEach(([desde, hasta], indice) => {
+  const llegada = retrasoLinea(indice, desde) + 380;
+  retrasoPunto[hasta] = Math.min(retrasoPunto[hasta] ?? Infinity, llegada);
+});
+
+// Ajusta el tamaño real del lienzo a la pantalla (nítido en pantallas retina)
+function ajustarLienzo() {
   const escala = window.devicePixelRatio || 1;
   lienzo.width = red.clientWidth * escala;
   lienzo.height = red.clientHeight * escala;
+  pincel.setTransform(escala, 0, 0, escala, 0, 0);
+}
 
-  const pincel = lienzo.getContext('2d');
-  pincel.scale(escala, escala);
+// Mueve y hace aparecer los puntos
+function moverPuntos(tiempo, desdeInicio) {
+  nodos.forEach((nodo, indice) => {
+    const id = nodo.dataset.nodo;
+    const avance = suavizar(limitar((desdeInicio - retrasoPunto[id]) / 420));
+    nodo.style.opacity = avance;
+    nodo.style.scale = 0.85 + 0.15 * avance;
 
-  conexiones.forEach(([desde, hasta]) => {
+    if (!reducirMovimiento) {
+      const ciclo = tiempo / 1000 + indice * 1.7;
+      const amplitud = AREAS.includes(id) ? 2 : 3.5;
+      nodo.style.translate = `${Math.sin(ciclo * 0.9) * amplitud}px ${Math.cos(ciclo * 0.7) * amplitud}px`;
+    }
+  });
+}
+
+// Dibuja las líneas y las luces que viajan por ellas
+function dibujar(tiempo) {
+  const desdeInicio = reducirMovimiento ? Infinity : tiempo - inicioEntrada;
+  moverPuntos(tiempo, desdeInicio);
+
+  pincel.clearRect(0, 0, lienzo.width, lienzo.height);
+  const acento = leerColor('--color-acento').trim();
+  const linea = leerColor('--color-linea').trim();
+
+  conexiones.forEach(([desde, hasta], indice) => {
     const encendida = desde === activo || hasta === activo;
-    const inicio = obtenerCentro(buscarPunto(desde));
-    const fin = obtenerCentro(buscarPunto(hasta));
+    const cajaA = obtenerCaja(buscarPunto(desde));
+    const cajaB = obtenerCaja(buscarPunto(hasta));
+    const a = puntoEnBorde(cajaA, cajaB.x, cajaB.y);
+    const b = puntoEnBorde(cajaB, cajaA.x, cajaA.y);
 
-    pincel.strokeStyle = leerColor(
-      encendida ? '--color-acento' : '--color-linea'
+    const avance = suavizar(
+      limitar((desdeInicio - retrasoLinea(indice, desde)) / 480)
     );
+    if (avance === 0) return;
+
+    pincel.strokeStyle = encendida ? acento : linea;
     pincel.lineWidth = encendida ? 2.5 : 1.5;
     pincel.beginPath();
-    pincel.moveTo(inicio.x, inicio.y);
-    pincel.lineTo(fin.x, fin.y);
+    pincel.moveTo(a.x, a.y);
+    pincel.lineTo(a.x + (b.x - a.x) * avance, a.y + (b.y - a.y) * avance);
     pincel.stroke();
+
+    // Luz que viaja de adentro hacia afuera
+    if (!reducirMovimiento && avance === 1) {
+      const periodo = encendida ? 1400 : 2600;
+      const recorrido = (tiempo / periodo + indice * 0.37) % 1;
+      pincel.globalAlpha =
+        Math.sin(recorrido * Math.PI) * (encendida ? 1 : 0.75);
+      pincel.fillStyle = acento;
+      pincel.shadowColor = acento;
+      pincel.shadowBlur = encendida ? 12 : 6;
+      pincel.beginPath();
+      pincel.arc(
+        a.x + (b.x - a.x) * recorrido,
+        a.y + (b.y - a.y) * recorrido,
+        encendida ? 3.2 : 2.2,
+        0,
+        Math.PI * 2
+      );
+      pincel.fill();
+      pincel.shadowBlur = 0;
+      pincel.globalAlpha = 1;
+    }
   });
+}
+
+// Dibuja la red tal como está en este momento (lo usa también el modo claro/oscuro)
+function dibujarLineas() {
+  dibujar(performance.now());
+}
+
+// Vuelve a dibujar en cada cuadro de la pantalla (unas 60 veces por segundo)
+function animar(tiempo) {
+  dibujar(tiempo);
+  requestAnimationFrame(animar);
 }
 
 // Activa un punto: cambia colores, líneas y frase
@@ -137,11 +236,27 @@ function activar(nombre) {
   dibujarLineas();
 }
 
+// ===== Recorrido automático por la red =====
+const ORDEN_RECORRIDO = [
+  'datos', 'powerbi', 'sqlserver', 'python',
+  'nube', 'azure', 'aws', 'kubernetes',
+  'desarrollo', 'javascript', 'nodejs', 'express', 'nestjs', 'postgresql', 'mongodb',
+];
+let paso = -1;
+let pausado = false;
+let reanudar;
+
+function avanzarRecorrido() {
+  if (pausado || document.hidden) return;
+  paso = (paso + 1) % ORDEN_RECORRIDO.length;
+  activar(ORDEN_RECORRIDO[paso]);
+}
+
+// Eventos
 const foto = buscarPunto('foto');
 foto.addEventListener('mouseenter', () => activar('foto'));
 foto.addEventListener('click', () => activar('foto'));
 
-// Eventos
 nodos.forEach((nodo) => {
   const nombre = nodo.dataset.nodo;
   nodo.addEventListener('mouseenter', () => activar(nombre));
@@ -149,10 +264,29 @@ nodos.forEach((nodo) => {
   nodo.addEventListener('click', () => activar(nombre));
 });
 
-red.addEventListener('mouseleave', () => activar('foto'));
-window.addEventListener('resize', dibujarLineas);
+// Mientras el visitante explora, el recorrido se pausa
+red.addEventListener('mouseenter', () => {
+  pausado = true;
+  clearTimeout(reanudar);
+});
+red.addEventListener('focusin', () => (pausado = true));
+red.addEventListener('mouseleave', () => {
+  activar('foto');
+  reanudar = setTimeout(() => (pausado = false), 2500);
+});
 
+window.addEventListener('resize', () => {
+  ajustarLienzo();
+  dibujarLineas();
+});
+
+ajustarLienzo();
 activar('foto');
+
+if (!reducirMovimiento) {
+  requestAnimationFrame(animar);
+  setInterval(avanzarRecorrido, 2800);
+}
 
 // ===== Proyectos desde GitHub =====
 const USUARIO_GITHUB = 'secasospina';
@@ -363,3 +497,34 @@ botonTema.addEventListener('click', () => {
 });
 
 aplicarTema(raiz.dataset.tema);
+
+// ===== Sombra del menú al hacer scroll =====
+const encabezado = document.querySelector('.header');
+
+function actualizarEncabezado() {
+  encabezado.classList.toggle('header--scroll', window.scrollY > 10);
+}
+
+window.addEventListener('scroll', actualizarEncabezado, { passive: true });
+actualizarEncabezado();
+
+// ===== Aparición de las secciones al hacer scroll =====
+const secciones = document.querySelectorAll('main > section:not(.inicio)');
+if (!reducirMovimiento) {
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('revelar--visible');
+          observador.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  secciones.forEach((seccion) => {
+    seccion.classList.add('revelar');
+    observador.observe(seccion);
+  });
+}
