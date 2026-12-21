@@ -8,6 +8,42 @@
       name="description"
       content="Ingeniero de sistemas y desarrollador full stack en Colombia. Conecto desarrollo, nube y datos para convertir procesos en herramientas útiles."
     />
+
+    <!-- Ícono de la pestaña -->
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="assets/img/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#24292e" />
+
+    <!-- Vista previa al compartir (LinkedIn, WhatsApp, Facebook…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta
+      property="og:title"
+      content="Sebastián Castaño Ospina | Ingeniero de Sistemas"
+    />
+    <meta
+      property="og:description"
+      content="Ingeniero de sistemas y desarrollador full stack en Colombia. Conecto desarrollo, nube y datos para convertir procesos en herramientas útiles."
+    />
+    <meta property="og:url" content="https://sebascastano.dev/" />
+    <meta
+      property="og:image"
+      content="https://sebascastano.dev/assets/img/vista-previa.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Sebastián Castaño Ospina, ingeniero de sistemas y desarrollador full stack"
+    />
+
+    <!-- Vista previa en X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap"
       rel="stylesheet"
@@ -48,6 +84,18 @@
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="m3 7 9 6 9-6" />
       </symbol>
+      <symbol
+        id="icono-ubicacion"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </symbol>
     </svg>
     <header class="header">
       <a class="header__logo" href="#inicio">
@@ -60,6 +108,7 @@
           <li><a class="nav__enlace" href="#sobre-mi">Sobre mí</a></li>
           <li><a class="nav__enlace" href="#proyectos">Proyectos</a></li>
           <li><a class="nav__enlace" href="#experiencia">Experiencia</a></li>
+          <li><a class="nav__enlace" href="#formacion">Formación</a></li>
           <li>
             <a class="nav__enlace" href="#certificaciones">Certificaciones</a>
           </li>
@@ -173,6 +222,9 @@
             <button class="red__nodo" type="button" data-nodo="kubernetes">
               Kubernetes
             </button>
+            <button class="red__nodo" type="button" data-nodo="docker">
+              Docker
+            </button>
 
             <!-- Desarrollo -->
             <button class="red__nodo" type="button" data-nodo="javascript">
@@ -218,7 +270,12 @@
           <dl class="sobre-mi__datos">
             <div>
               <dt>Ubicación</dt>
-              <dd>Pereira, Colombia</dd>
+              <dd class="sobre-mi__ubicacion">
+                <svg class="icono" aria-hidden="true">
+                  <use href="#icono-ubicacion"></use>
+                </svg>
+                Colombia
+              </dd>
             </div>
             <div>
               <dt>Idiomas</dt>
@@ -369,6 +426,47 @@
           </li>
         </ol>
       </section>
+      <section id="formacion" class="formacion">
+        <h2 class="seccion__titulo">Formación</h2>
+
+        <ol class="formacion__lista">
+          <li class="estudio">
+            <p class="estudio__fecha"><time datetime="2016">2016</time></p>
+            <div class="estudio__tarjeta">
+              <p class="estudio__tipo">Técnico</p>
+              <h3 class="estudio__nombre">Técnico en Programación de Software</h3>
+              <p class="estudio__entidad">SENA</p>
+            </div>
+          </li>
+          <li class="estudio">
+            <p class="estudio__fecha"><time datetime="2018">2018</time></p>
+            <div class="estudio__tarjeta">
+              <p class="estudio__tipo">Idiomas</p>
+              <h3 class="estudio__nombre">
+                Certificado de aptitud ocupacional en inglés, nivel B2
+              </h3>
+              <p class="estudio__entidad">Centro Colombo Americano</p>
+            </div>
+          </li>
+          <li class="estudio">
+            <p class="estudio__fecha"><time datetime="2023">2023</time></p>
+            <div class="estudio__tarjeta">
+              <p class="estudio__tipo">Pregrado</p>
+              <h3 class="estudio__nombre">Ingeniería de Sistemas y Computación</h3>
+              <p class="estudio__entidad">Universidad Tecnológica de Pereira</p>
+            </div>
+          </li>
+          <li class="estudio estudio--en-curso">
+            <p class="estudio__fecha">En curso</p>
+            <div class="estudio__tarjeta">
+              <p class="estudio__tipo">Posgrado</p>
+              <h3 class="estudio__nombre">Máster en Visual Analytics y Big Data</h3>
+              <p class="estudio__entidad">UNIR, Universidad Internacional de La Rioja</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <section id="certificaciones" class="certificaciones">
         <h2 class="seccion__titulo">Certificaciones y cursos</h2>
 

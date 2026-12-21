@@ -17,6 +17,7 @@ const conexiones = [
   ['nube', 'azure'],
   ['nube', 'aws'],
   ['nube', 'kubernetes'],
+  ['nube', 'docker'],
   ['desarrollo', 'javascript'],
   ['desarrollo', 'nodejs'],
   ['desarrollo', 'nestjs'],
@@ -52,6 +53,8 @@ const descripciones = {
     'Administración de recursos en la nube y gestión de proyectos con Azure DevOps.',
   aws: 'Fundamentos de cómputo, almacenamiento y servicios en la nube.',
   kubernetes: 'Despliegue y orquestación de aplicaciones en contenedores.',
+  docker:
+    'Contenedores para empaquetar y desplegar aplicaciones de forma consistente.',
 
   // Desarrollo
   javascript: 'Lógica e interactividad en el navegador y en el servidor.',
@@ -239,7 +242,7 @@ function activar(nombre) {
 // ===== Recorrido automático por la red =====
 const ORDEN_RECORRIDO = [
   'datos', 'powerbi', 'sqlserver', 'python',
-  'nube', 'azure', 'aws', 'kubernetes',
+  'nube', 'azure', 'aws', 'kubernetes', 'docker',
   'desarrollo', 'javascript', 'nodejs', 'express', 'nestjs', 'postgresql', 'mongodb',
 ];
 let paso = -1;
