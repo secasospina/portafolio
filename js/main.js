@@ -289,3 +289,24 @@ formulario.addEventListener('submit', async (evento) => {
 
 // ===== Año del pie de página =====
 document.querySelector('.pie__anio').textContent = new Date().getFullYear();
+
+// ===== Modo claro / oscuro =====
+const raiz = document.documentElement;
+const botonTema = document.querySelector('.tema');
+
+function aplicarTema(tema) {
+  raiz.dataset.tema = tema;
+  botonTema.setAttribute(
+    'aria-label',
+    tema === 'claro' ? 'Activar modo oscuro' : 'Activar modo claro'
+  );
+  dibujarLineas();
+}
+
+botonTema.addEventListener('click', () => {
+  const nuevoTema = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+  aplicarTema(nuevoTema);
+  localStorage.setItem('tema', nuevoTema);
+});
+
+aplicarTema(raiz.dataset.tema);

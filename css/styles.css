@@ -1,5 +1,6 @@
-/* Variables */
+/* Variables (modo oscuro, el predeterminado) */
 :root {
+  color-scheme: dark;
   --color-fondo: #24292e;
   --color-medio: #3a424a;
   --color-acento: #45d0bf;
@@ -7,15 +8,23 @@
   --color-suave: #b9c3c9;
   --color-linea: #76838d;
   --color-sobre: #1b2024;
+  --color-alterno: #2c3238;
   --color-error: #ff9b9b;
   --ancho-maximo: 1160px;
+}
 
-  /* Secciones claras */
-  --claro-fondo: #f1f5f6;
-  --claro-texto: #24292e;
-  --claro-suave: #4c5861;
-  --claro-linea: #c3cfd4;
-  --claro-acento: #0a736a;
+/* Variables del modo claro */
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --color-fondo: #f7f9fa;
+  --color-medio: #dce4e7;
+  --color-acento: #0a736a;
+  --color-texto: #24292e;
+  --color-suave: #4c5861;
+  --color-linea: #8a979f;
+  --color-sobre: #e6ecee;
+  --color-alterno: #edf2f4;
+  --color-error: #b42318;
 }
 
 /* Base */
@@ -76,7 +85,51 @@ a:focus-visible {
   color: var(--color-acento);
 }
 
+/* Botón de modo claro / oscuro */
+.tema {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-linea);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tema:hover {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+.tema:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.tema svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* En modo oscuro se ve el sol (pasar a claro); en modo claro, la luna */
+.tema__luna,
+:root[data-tema="claro"] .tema__sol {
+  display: none;
+}
+
+:root[data-tema="claro"] .tema__luna {
+  display: block;
+}
+
 /* Menú */
+.nav {
+  margin-left: auto;
+}
+
 .nav__lista {
   display: flex;
   flex-wrap: wrap;
@@ -321,11 +374,10 @@ a:focus-visible {
   font-size: 15px;
 }
 
-/* Experiencia (sección clara a todo el ancho) */
+/* Experiencia (franja de otro tono a todo el ancho) */
 .experiencia {
   padding: 80px max(24px, calc((100% - var(--ancho-maximo)) / 2 + 24px));
-  background-color: var(--claro-fondo);
-  color: var(--claro-texto);
+  background-color: var(--color-alterno);
 }
 
 .experiencia__lista {
@@ -337,11 +389,11 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 8px 40px;
   padding: 28px 0;
-  border-top: 1px solid var(--claro-linea);
+  border-top: 1px solid var(--color-medio);
 }
 
 .trabajo:first-child {
-  border-top: 2px solid var(--claro-texto);
+  border-top: 2px solid var(--color-texto);
 }
 
 .trabajo:last-child {
@@ -375,12 +427,12 @@ a:focus-visible {
   gap: 6px;
   max-width: 68ch;
   padding-left: 20px;
-  color: var(--claro-suave);
+  color: var(--color-suave);
   list-style: disc;
 }
 
 .trabajo__logros li::marker {
-  color: var(--claro-acento);
+  color: var(--color-acento);
 }
 
 /* Certificaciones */
@@ -774,6 +826,15 @@ a:focus-visible {
 .red__nodo[data-nodo="express"] {
   left: 52%;
   top: 95%;
+}
+
+/* Tableta y celular: logo y botón de tema arriba, menú debajo */
+@media (max-width: 860px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 /* Celular */
