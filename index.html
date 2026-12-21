@@ -375,6 +375,74 @@
           <li>Fundamentos de la ciberseguridad, LinkedIn Learning</li>
         </ul>
       </section>
+
+      <section id="contacto" class="contacto">
+        <h2 class="seccion__titulo">Contacto</h2>
+
+        <div class="contacto__contenido">
+          <div class="contacto__info">
+            <p class="contacto__texto">
+              ¿Tienes una vacante, un proyecto o una pregunta? Escríbeme y te
+              respondo pronto.
+            </p>
+            <ul class="contacto__enlaces">
+              <li>
+                <a href="mailto:ing.csebas@gmail.com">ing.csebas@gmail.com</a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/sebastiancastanoo/"
+                  >LinkedIn</a
+                >
+              </li>
+              <li><a href="https://github.com/secasospina">GitHub</a></li>
+            </ul>
+          </div>
+
+          <form
+            class="formulario"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="access_key"
+              value="df84122d-0a65-4fbf-8281-a3762075bb3a"
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="Nuevo mensaje desde el portafolio"
+            />
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="formulario__trampa"
+              tabindex="-1"
+              autocomplete="off"
+            />
+
+            <label class="formulario__campo">
+              Nombre
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+
+            <label class="formulario__campo">
+              Correo
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+
+            <label class="formulario__campo">
+              Mensaje
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+
+            <button class="boton formulario__enviar" type="submit">
+              Enviar mensaje
+            </button>
+            <p class="formulario__estado" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
     <footer></footer>
   </body>

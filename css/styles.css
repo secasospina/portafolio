@@ -6,6 +6,7 @@
   --color-texto: #eef2f3;
   --color-suave: #b9c3c9;
   --color-linea: #76838d;
+  --color-error: #ff9b9b;
   --ancho-maximo: 1160px;
 
   /* Secciones claras */
@@ -458,6 +459,121 @@ a:focus-visible {
 
 .certificaciones__otros li::marker {
   color: var(--color-acento);
+}
+
+/* Contacto */
+.contacto {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 80px 24px;
+  border-top: 1px solid var(--color-medio);
+}
+
+.contacto__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 80px;
+}
+
+.contacto__info {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contacto__texto {
+  max-width: 40ch;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.contacto__enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.contacto__enlaces a {
+  color: var(--color-acento);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Formulario */
+.formulario {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.formulario__trampa {
+  display: none;
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.formulario__campo input,
+.formulario__campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-linea);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+.formulario__campo textarea {
+  resize: vertical;
+}
+
+.formulario__campo input:focus,
+.formulario__campo textarea:focus {
+  border-color: var(--color-acento);
+  outline: 2px solid var(--color-acento);
+  outline-offset: 0;
+}
+
+.formulario__enviar {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formulario__enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.formulario__enviar:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.formulario__estado {
+  min-height: 1.55em;
+  color: var(--color-suave);
+}
+
+.formulario__estado--exito {
+  color: var(--color-acento);
+}
+
+.formulario__estado--error {
+  color: var(--color-error);
 }
 
 /* Red de la portada */

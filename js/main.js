@@ -238,3 +238,51 @@ botonCursos.addEventListener('click', () => {
     ? 'Ver los demás cursos'
     : 'Ocultar los demás cursos';
 });
+
+// ===== Formulario de contacto =====
+const formulario = document.querySelector('.formulario');
+const botonEnviar = formulario.querySelector('.formulario__enviar');
+const estadoFormulario = formulario.querySelector('.formulario__estado');
+
+// Muestra un mensaje debajo del botón, con el color según el tipo
+function mostrarEstado(mensaje, tipo = '') {
+  estadoFormulario.textContent = mensaje;
+  estadoFormulario.classList.toggle(
+    'formulario__estado--exito',
+    tipo === 'exito'
+  );
+  estadoFormulario.classList.toggle(
+    'formulario__estado--error',
+    tipo === 'error'
+  );
+}
+
+formulario.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  botonEnviar.disabled = true;
+  mostrarEstado('Enviando…');
+
+  try {
+    const respuesta = await fetch(formulario.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(formulario),
+    });
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok || !resultado.success) {
+      throw new Error(resultado.message);
+    }
+
+    formulario.reset();
+    mostrarEstado('¡Mensaje enviado! Te responderé pronto.', 'exito');
+  } catch (error) {
+    console.error(error);
+    mostrarEstado(
+      'No se pudo enviar el mensaje. Intenta de nuevo o escríbeme a ing.csebas@gmail.com.',
+      'error'
+    );
+  } finally {
+    botonEnviar.disabled = false;
+  }
+});
