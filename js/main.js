@@ -187,25 +187,25 @@ function dibujar(tiempo) {
     pincel.lineTo(a.x + (b.x - a.x) * avance, a.y + (b.y - a.y) * avance);
     pincel.stroke();
 
-    // Luz que viaja de adentro hacia afuera
+    // Luz que viaja de adentro hacia afuera: un halo grande y transparente con un punto brillante encima
     if (!reducirMovimiento && avance === 1) {
       const periodo = encendida ? 1400 : 2600;
       const recorrido = (tiempo / periodo + indice * 0.37) % 1;
-      pincel.globalAlpha =
-        Math.sin(recorrido * Math.PI) * (encendida ? 1 : 0.75);
+      const x = a.x + (b.x - a.x) * recorrido;
+      const y = a.y + (b.y - a.y) * recorrido;
+      const radio = encendida ? 3.2 : 2.2;
+      const brillo = Math.sin(recorrido * Math.PI) * (encendida ? 1 : 0.75);
+
       pincel.fillStyle = acento;
-      pincel.shadowColor = acento;
-      pincel.shadowBlur = encendida ? 12 : 6;
+      pincel.globalAlpha = brillo * 0.25;
       pincel.beginPath();
-      pincel.arc(
-        a.x + (b.x - a.x) * recorrido,
-        a.y + (b.y - a.y) * recorrido,
-        encendida ? 3.2 : 2.2,
-        0,
-        Math.PI * 2
-      );
+      pincel.arc(x, y, radio * 2.6, 0, Math.PI * 2);
       pincel.fill();
-      pincel.shadowBlur = 0;
+
+      pincel.globalAlpha = brillo;
+      pincel.beginPath();
+      pincel.arc(x, y, radio, 0, Math.PI * 2);
+      pincel.fill();
       pincel.globalAlpha = 1;
     }
   });
