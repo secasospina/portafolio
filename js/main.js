@@ -158,6 +158,54 @@ activar('foto');
 const USUARIO_GITHUB = 'secasospina';
 const ETIQUETA = 'portafolio';
 
+// Nombre con que se muestra cada etiqueta (topic) de GitHub
+const NOMBRES_TECNOLOGIAS = {
+  angular: 'Angular',
+  aws: 'AWS',
+  'aws-ses': 'AWS SES',
+  azure: 'Azure',
+  bootstrap: 'Bootstrap',
+  css: 'CSS',
+  docker: 'Docker',
+  dom: 'DOM',
+  express: 'Express',
+  firebase: 'Firebase',
+  firestore: 'Firestore',
+  'gemini-api': 'Gemini API',
+  'github-actions': 'GitHub Actions',
+  'github-pages': 'GitHub Pages',
+  html: 'HTML',
+  javascript: 'JavaScript',
+  jest: 'Jest',
+  jwt: 'JWT',
+  localstorage: 'LocalStorage',
+  'mobile-first': 'Mobile First',
+  mongodb: 'MongoDB',
+  mysql: 'MySQL',
+  nestjs: 'NestJS',
+  nextjs: 'Next.js',
+  nodejs: 'Node.js',
+  pandas: 'pandas',
+  postgresql: 'PostgreSQL',
+  'power-bi': 'Power BI',
+  prisma: 'Prisma',
+  python: 'Python',
+  railway: 'Railway',
+  react: 'React',
+  'rest-api': 'API REST',
+  sass: 'Sass',
+  spa: 'SPA',
+  'sql-server': 'SQL Server',
+  supabase: 'Supabase',
+  swagger: 'Swagger',
+  tailwindcss: 'Tailwind CSS',
+  typescript: 'TypeScript',
+  vercel: 'Vercel',
+  vite: 'Vite',
+  vitest: 'Vitest',
+  vue: 'Vue',
+};
+
 const estadoProyectos = document.querySelector('.proyectos__estado');
 const listaProyectos = document.querySelector('.proyectos__lista');
 const plantilla = document.querySelector('#plantilla-proyecto');
@@ -167,6 +215,11 @@ function formatearNombre(nombre) {
   return nombre
     .replace(/[-_]/g, ' ')
     .replace(/\b\w/g, (letra) => letra.toUpperCase());
+}
+
+// Convierte "aws-ses" en "AWS SES"; si no está en la lista, "otra-cosa" queda "Otra Cosa"
+function formatearTecnologia(tema) {
+  return NOMBRES_TECNOLOGIAS[tema] ?? formatearNombre(tema);
 }
 
 // Crea la tarjeta de un repositorio a partir del molde
@@ -184,7 +237,7 @@ function crearTarjeta(repo) {
     .filter((tema) => tema !== ETIQUETA)
     .forEach((tema) => {
       const item = document.createElement('li');
-      item.textContent = tema;
+      item.textContent = formatearTecnologia(tema);
       tecnologias.append(item);
     });
 
