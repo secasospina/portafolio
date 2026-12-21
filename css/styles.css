@@ -6,6 +6,7 @@
   --color-texto: #eef2f3;
   --color-suave: #b9c3c9;
   --color-linea: #76838d;
+  --color-sobre: #1b2024;
   --color-error: #ff9b9b;
   --ancho-maximo: 1160px;
 
@@ -574,6 +575,53 @@ a:focus-visible {
 
 .formulario__estado--error {
   color: var(--color-error);
+}
+
+/* Pie de página */
+.pie {
+  border-top: 1px solid var(--color-medio);
+  background-color: var(--color-sobre);
+}
+
+.pie__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.pie__marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.pie__derechos {
+  color: var(--color-suave);
+  font-size: 15px;
+}
+
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  list-style: none;
+}
+
+.pie__enlaces a {
+  display: block;
+  padding: 10px 0;
+  color: var(--color-suave);
+  transition: color 0.2s;
+}
+
+.pie__enlaces a:hover {
+  color: var(--color-acento);
 }
 
 /* Red de la portada */

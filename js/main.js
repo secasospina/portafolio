@@ -286,3 +286,6 @@ formulario.addEventListener('submit', async (evento) => {
     botonEnviar.disabled = false;
   }
 });
+
+// ===== Año del pie de página =====
+document.querySelector('.pie__anio').textContent = new Date().getFullYear();
