@@ -2,7 +2,7 @@
 
 Portafolio personal de **Sebastián Castaño Ospina**, ingeniero de sistemas y desarrollador full stack en Colombia. Reúne mi experiencia, proyectos, formación y certificaciones, y conecta tres áreas: desarrollo, nube y datos.
 
-**Sitio:** [sebascastano.dev](https://sebascastano.dev) _(próximamente)_
+**Sitio:** [sebascastano.dev](https://sebascastano.dev)
 
 ![Vista previa del portafolio](assets/img/vista-previa.png)
 
