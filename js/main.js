@@ -27,43 +27,7 @@ const conexiones = [
   ['desarrollo', 'python'],
 ];
 
-// Frase que aparece al activar cada punto
-const descripciones = {
-  foto: 'Uno datos, nube y desarrollo para construir soluciones completas. Pasa por cada punto para conocer más.',
-
-  // Áreas
-  datos:
-    'Convierto información en indicadores y análisis que apoyan la toma de decisiones.',
-  nube: 'Administro recursos y despliego aplicaciones en entornos cloud.',
-  desarrollo:
-    'Construyo aplicaciones web completas, desde la base de datos hasta la interfaz.',
-
-  // Datos
-  powerbi:
-    'Modelado de datos y tableros interactivos para el seguimiento de indicadores.',
-  sqlserver:
-    'Consultas, administración y optimización de bases de datos relacionales.',
-  python:
-    'Análisis, limpieza y visualización de datos, y apoyo en el desarrollo de soluciones.',
-  postgresql:
-    'Diseño de bases de datos relacionales, consultas y relaciones entre tablas.',
-
-  // Nube
-  azure:
-    'Administración de recursos en la nube y gestión de proyectos con Azure DevOps.',
-  aws: 'Fundamentos de cómputo, almacenamiento y servicios en la nube.',
-  kubernetes: 'Despliegue y orquestación de aplicaciones en contenedores.',
-  docker:
-    'Contenedores para empaquetar y desplegar aplicaciones de forma consistente.',
-
-  // Desarrollo
-  javascript: 'Lógica e interactividad en el navegador y en el servidor.',
-  nodejs: 'Desarrollo de backend y APIs con JavaScript.',
-  nestjs: 'APIs con arquitectura modular y TypeScript.',
-  express: 'APIs REST con rutas, validaciones y manejo de errores.',
-  mongodb:
-    'Bases de datos NoSQL orientadas a documentos para aplicaciones web.',
-};
+// La frase de cada punto está en traducciones.js, con la clave "red.<punto>"
 
 // Punto que está activo en este momento
 let activo = 'foto';
@@ -235,7 +199,7 @@ function activar(nombre) {
 
   titulo.textContent =
     nombre === 'foto' ? '' : `${buscarPunto(nombre).textContent.trim()}: `;
-  detalle.textContent = descripciones[nombre];
+  detalle.textContent = t(`red.${nombre}`);
   dibujarLineas();
 }
 
@@ -366,8 +330,15 @@ function crearTarjeta(repo) {
   tarjeta.querySelector('.proyecto__nombre').textContent = formatearNombre(
     repo.name
   );
-  tarjeta.querySelector('.proyecto__descripcion').textContent =
-    repo.description ?? '';
+  // La descripción de GitHub trae los dos idiomas: "español | inglés"
+  const [descripcionEs, descripcionEn = descripcionEs] = (
+    repo.description ?? ''
+  ).split(' | ');
+  const descripcion = tarjeta.querySelector('.proyecto__descripcion');
+  descripcion.dataset.es = descripcionEs.trim();
+  descripcion.dataset.en = descripcionEn.trim();
+  descripcion.textContent = descripcion.dataset[idiomaActual()];
+  traducir(tarjeta);
 
   const tecnologias = tarjeta.querySelector('.proyecto__tecnologias');
   repo.topics
@@ -391,6 +362,7 @@ function crearTarjeta(repo) {
 
 // Pide los repositorios a GitHub y muestra los que tienen la etiqueta
 async function cargarProyectos() {
+  mostrarTexto(estadoProyectos, 'proyectos.cargando');
   try {
     const respuesta = await fetch(
       `https://api.github.com/users/${USUARIO_GITHUB}/repos?per_page=100&sort=pushed`
@@ -405,11 +377,10 @@ async function cargarProyectos() {
     );
 
     proyectos.forEach((repo) => listaProyectos.append(crearTarjeta(repo)));
-    estadoProyectos.textContent = '';
+    mostrarTexto(estadoProyectos, '');
   } catch (error) {
     console.error(error);
-    estadoProyectos.textContent =
-      'No se pudieron cargar los proyectos en este momento. Puedes verlos en GitHub.';
+    mostrarTexto(estadoProyectos, 'proyectos.error');
   }
 }
 
@@ -424,10 +395,14 @@ botonCursos.addEventListener('click', () => {
 
   otrosCursos.hidden = abierta;
   botonCursos.setAttribute('aria-expanded', String(!abierta));
-  botonCursos.textContent = abierta
-    ? 'Ver los demás cursos'
-    : 'Ocultar los demás cursos';
+  actualizarBotonCursos();
 });
+
+// El texto del botón depende de si la lista está abierta y del idioma
+function actualizarBotonCursos() {
+  const abierta = botonCursos.getAttribute('aria-expanded') === 'true';
+  botonCursos.textContent = t(abierta ? 'cert.verMenos' : 'cert.verMas');
+}
 
 // ===== Formulario de contacto =====
 const formulario = document.querySelector('.formulario');
@@ -435,8 +410,8 @@ const botonEnviar = formulario.querySelector('.formulario__enviar');
 const estadoFormulario = formulario.querySelector('.formulario__estado');
 
 // Muestra un mensaje debajo del botón, con el color según el tipo
-function mostrarEstado(mensaje, tipo = '') {
-  estadoFormulario.textContent = mensaje;
+function mostrarEstado(clave, tipo = '') {
+  mostrarTexto(estadoFormulario, clave);
   estadoFormulario.classList.toggle(
     'formulario__estado--exito',
     tipo === 'exito'
@@ -450,7 +425,7 @@ function mostrarEstado(mensaje, tipo = '') {
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   botonEnviar.disabled = true;
-  mostrarEstado('Enviando…');
+  mostrarEstado('form.enviando');
 
   try {
     const respuesta = await fetch(formulario.action, {
@@ -465,13 +440,10 @@ formulario.addEventListener('submit', async (evento) => {
     }
 
     formulario.reset();
-    mostrarEstado('¡Mensaje enviado! Te responderé pronto.', 'exito');
+    mostrarEstado('form.exito', 'exito');
   } catch (error) {
     console.error(error);
-    mostrarEstado(
-      'No se pudo enviar el mensaje. Intenta de nuevo o escríbeme a ing.csebas@gmail.com.',
-      'error'
-    );
+    mostrarEstado('form.error', 'error');
   } finally {
     botonEnviar.disabled = false;
   }
@@ -488,7 +460,7 @@ function aplicarTema(tema) {
   raiz.dataset.tema = tema;
   botonTema.setAttribute(
     'aria-label',
-    tema === 'claro' ? 'Activar modo oscuro' : 'Activar modo claro'
+    t(tema === 'claro' ? 'tema.aOscuro' : 'tema.aClaro')
   );
   dibujarLineas();
 }
@@ -500,6 +472,65 @@ botonTema.addEventListener('click', () => {
 });
 
 aplicarTema(raiz.dataset.tema);
+
+// ===== Idioma: español / inglés =====
+const botonIdioma = document.querySelector('.idioma');
+const descripcionPagina = document.querySelector('meta[name="description"]');
+
+// Traduce los elementos marcados dentro de un contenedor (la página o una tarjeta)
+function traducir(contenedor) {
+  contenedor.querySelectorAll('[data-i18n]').forEach((elemento) => {
+    elemento.textContent = t(elemento.dataset.i18n);
+  });
+
+  // innerHTML solo con textos propios de traducciones.js, que llevan <br> o <time>
+  contenedor.querySelectorAll('[data-i18n-html]').forEach((elemento) => {
+    elemento.innerHTML = t(elemento.dataset.i18nHtml);
+  });
+
+  // Atributos, por ejemplo data-i18n-attr="alt:red.fotoAlt"
+  contenedor.querySelectorAll('[data-i18n-attr]').forEach((elemento) => {
+    const [atributo, clave] = elemento.dataset.i18nAttr.split(':');
+    elemento.setAttribute(atributo, t(clave));
+  });
+}
+
+// Escribe un mensaje traducido y guarda su clave, para traducirlo de nuevo
+// si cambia el idioma; con una clave vacía, el elemento queda vacío
+function mostrarTexto(elemento, clave) {
+  if (clave) {
+    elemento.dataset.i18n = clave;
+    elemento.textContent = t(clave);
+  } else {
+    delete elemento.dataset.i18n;
+    elemento.textContent = '';
+  }
+}
+
+function aplicarIdioma(idioma) {
+  raiz.lang = idioma;
+  traducir(document);
+
+  document.querySelectorAll('.proyecto__descripcion').forEach((descripcion) => {
+    descripcion.textContent = descripcion.dataset[idioma] ?? '';
+  });
+
+  document.title = t('meta.titulo');
+  descripcionPagina.content = t('meta.descripcion');
+  botonIdioma.textContent = t('idioma.boton');
+  botonIdioma.setAttribute('aria-label', t('idioma.etiqueta'));
+  actualizarBotonCursos();
+  aplicarTema(raiz.dataset.tema);
+  activar(activo);
+}
+
+botonIdioma.addEventListener('click', () => {
+  const nuevoIdioma = raiz.lang === 'en' ? 'es' : 'en';
+  aplicarIdioma(nuevoIdioma);
+  localStorage.setItem('idioma', nuevoIdioma);
+});
+
+aplicarIdioma(idiomaActual());
 
 // ===== Sombra del menú al hacer scroll =====
 const encabezado = document.querySelector('.header');

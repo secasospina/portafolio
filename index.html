@@ -49,13 +49,19 @@
       rel="stylesheet"
     />
     <script>
+      // Tema: el elegido antes o, la primera vez, el del sistema
       document.documentElement.dataset.tema =
         localStorage.getItem('tema') ??
         (matchMedia('(prefers-color-scheme: light)').matches
           ? 'claro'
           : 'oscuro');
+      // Idioma: el elegido antes o, la primera vez, el del navegador
+      document.documentElement.lang =
+        localStorage.getItem('idioma') ??
+        (navigator.language.startsWith('es') ? 'es' : 'en');
     </script>
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/traducciones.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -103,19 +109,23 @@
         <span>SebasCastaño<span class="header__dominio">.dev</span></span>
       </a>
 
-      <nav class="nav" aria-label="Principal">
+      <nav class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.etiqueta">
         <ul class="nav__lista">
-          <li><a class="nav__enlace" href="#sobre-mi">Sobre mí</a></li>
-          <li><a class="nav__enlace" href="#proyectos">Proyectos</a></li>
-          <li><a class="nav__enlace" href="#experiencia">Experiencia</a></li>
-          <li><a class="nav__enlace" href="#formacion">Formación</a></li>
+          <li><a class="nav__enlace" href="#sobre-mi" data-i18n="nav.sobreMi">Sobre mí</a></li>
+          <li><a class="nav__enlace" href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+          <li><a class="nav__enlace" href="#experiencia" data-i18n="nav.experiencia">Experiencia</a></li>
+          <li><a class="nav__enlace" href="#formacion" data-i18n="nav.formacion">Formación</a></li>
           <li>
-            <a class="nav__enlace" href="#certificaciones">Certificaciones</a>
+            <a class="nav__enlace" href="#certificaciones" data-i18n="nav.certificaciones">Certificaciones</a>
           </li>
-          <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
+          <li><a class="nav__enlace" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
         </ul>
       </nav>
-      <button class="tema" type="button" aria-label="Activar modo claro">
+      <div class="header__acciones">
+        <button class="idioma" type="button" aria-label="Cambiar a inglés">
+          EN
+        </button>
+        <button class="tema" type="button" aria-label="Activar modo claro">
         <svg
           class="tema__sol"
           viewBox="0 0 24 24"
@@ -143,23 +153,24 @@
           <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
         </svg>
       </button>
+      </div>
     </header>
     <main>
       <section id="inicio" class="inicio">
         <div class="inicio__texto">
           <h1 class="inicio__nombre">Sebastián Castaño Ospina</h1>
-          <p class="inicio__cargos">
+          <p class="inicio__cargos" data-i18n-html="inicio.cargos">
             Ingeniero de Sistemas<br />
             Desarrollador Full Stack<br />
             Máster en Visual Analytics y Big Data (en curso)
           </p>
-          <p class="inicio__frase">
+          <p class="inicio__frase" data-i18n="inicio.frase">
             Conecto desarrollo, nube y datos para convertir procesos en
             herramientas útiles.
           </p>
           <div class="inicio__botones">
-            <a class="boton" href="#proyectos">Ver proyectos</a>
-            <a class="boton boton--borde" href="#contacto">Contáctame</a>
+            <a class="boton" href="#proyectos" data-i18n="inicio.verProyectos">Ver proyectos</a>
+            <a class="boton boton--borde" href="#contacto" data-i18n="inicio.contactame">Contáctame</a>
           </div>
         </div>
 
@@ -170,6 +181,7 @@
               class="red__foto"
               src="assets/img/foto.jpg"
               alt="Foto de Sebastián Castaño Ospina"
+              data-i18n-attr="alt:red.fotoAlt"
               width="800"
               height="800"
             />
@@ -179,21 +191,21 @@
               class="red__nodo red__nodo--area"
               type="button"
               data-nodo="datos"
-            >
+             data-i18n="red.nodoDatos">
               Datos
             </button>
             <button
               class="red__nodo red__nodo--area"
               type="button"
               data-nodo="nube"
-            >
+             data-i18n="red.nodoNube">
               Nube
             </button>
             <button
               class="red__nodo red__nodo--area"
               type="button"
               data-nodo="desarrollo"
-            >
+             data-i18n="red.nodoDesarrollo">
               Desarrollo
             </button>
 
@@ -247,21 +259,21 @@
         </div>
       </section>
       <section id="sobre-mi" class="sobre-mi">
-        <h2 class="seccion__titulo">Sobre mí</h2>
+        <h2 class="seccion__titulo" data-i18n="sobreMi.titulo">Sobre mí</h2>
 
         <div class="sobre-mi__contenido">
           <div class="sobre-mi__texto">
-            <p>
+            <p data-i18n="sobreMi.p1">
               Soy ingeniero de sistemas y computación, con experiencia en
               análisis de datos con Power BI y SQL Server, recursos en Microsoft
               Azure y gestión de servicios de TI en empresas del sector
               eléctrico como ISA y XM.
             </p>
-            <p>
+            <p data-i18n="sobreMi.p2">
               Desarrollo aplicaciones web con JavaScript, Node.js, Express y
               PostgreSQL, y trabajo con metodologías ágiles como Scrum y Kanban.
             </p>
-            <p>
+            <p data-i18n="sobreMi.p3">
               Actualmente curso un máster en Visual Analytics y Big Data para
               unir desarrollo, nube y datos en soluciones útiles.
             </p>
@@ -269,7 +281,7 @@
 
           <dl class="sobre-mi__datos">
             <div>
-              <dt>Ubicación</dt>
+              <dt data-i18n="sobreMi.ubicacion">Ubicación</dt>
               <dd class="sobre-mi__ubicacion">
                 <svg class="icono" aria-hidden="true">
                   <use href="#icono-ubicacion"></use>
@@ -278,18 +290,18 @@
               </dd>
             </div>
             <div>
-              <dt>Idiomas</dt>
-              <dd>Español nativo, inglés B2</dd>
+              <dt data-i18n="sobreMi.idiomas">Idiomas</dt>
+              <dd data-i18n="sobreMi.idiomasValor">Español nativo, inglés B2</dd>
             </div>
             <div>
-              <dt>Modalidad</dt>
-              <dd>Remoto, híbrido o presencial</dd>
+              <dt data-i18n="sobreMi.modalidad">Modalidad</dt>
+              <dd data-i18n="sobreMi.modalidadValor">Remoto, híbrido o presencial</dd>
             </div>
           </dl>
         </div>
       </section>
       <section id="proyectos" class="proyectos">
-        <h2 class="seccion__titulo">Proyectos</h2>
+        <h2 class="seccion__titulo" data-i18n="proyectos.titulo">Proyectos</h2>
 
         <p class="proyectos__estado" aria-live="polite">Cargando proyectos…</p>
         <ul class="proyectos__lista"></ul>
@@ -299,7 +311,7 @@
           href="https://github.com/secasospina"
           target="_blank"
           rel="noopener noreferrer"
-        >
+         data-i18n="proyectos.mas">
           Ver todo mi trabajo en GitHub
         </a>
 
@@ -313,7 +325,7 @@
                 class="boton proyecto__demo"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Ver demo</a
+                 data-i18n="proyecto.demo">Ver demo</a
               >
               <a
                 class="boton boton--borde proyecto__codigo"
@@ -321,35 +333,35 @@
                 rel="noopener noreferrer"
               >
                 <svg class="icono" aria-hidden="true"><use href="#icono-github"></use></svg>
-                Ver código
+                <span data-i18n="proyecto.codigo">Ver código</span>
               </a>
             </div>
           </li>
         </template>
       </section>
       <section id="experiencia" class="experiencia">
-        <h2 class="seccion__titulo">Experiencia</h2>
+        <h2 class="seccion__titulo" data-i18n="experiencia.titulo">Experiencia</h2>
 
         <ol class="experiencia__lista">
           <li class="trabajo trabajo--actual">
-            <p class="trabajo__fecha">
+            <p class="trabajo__fecha" data-i18n-html="exp1.fecha">
               <time datetime="2025-09">Sep. 2025</time> – hoy
             </p>
             <div class="trabajo__detalle">
-              <h3 class="trabajo__empresa">Alcaldía de La Virginia</h3>
-              <p class="trabajo__cargo">
+              <h3 class="trabajo__empresa" data-i18n="exp1.empresa">Alcaldía de La Virginia</h3>
+              <p class="trabajo__cargo" data-i18n="exp1.cargo">
                 Administrador de plataformas de tránsito y movilidad
               </p>
               <ul class="trabajo__logros">
-                <li>
+                <li data-i18n="exp1.logro1">
                   Administro y doy soporte a SIMIT, QITS, SINST-VIGIA 2 y
                   Sistema Gestor, y valido la calidad de sus datos.
                 </li>
-                <li>
+                <li data-i18n="exp1.logro2">
                   Creé una herramienta con dashboard para registrar y analizar
                   la accidentalidad del municipio.
                 </li>
-                <li>
+                <li data-i18n="exp1.logro3">
                   Controlo la asignación de comparendos y analizo los datos de
                   recaudo.
                 </li>
@@ -358,20 +370,20 @@
           </li>
 
           <li class="trabajo trabajo--actual">
-            <p class="trabajo__fecha">
+            <p class="trabajo__fecha" data-i18n-html="exp2.fecha">
               <time datetime="2025-03">Mar. 2025</time> – hoy
             </p>
             <div class="trabajo__detalle">
               <h3 class="trabajo__empresa">
                 Universidad Tecnológica de Pereira
               </h3>
-              <p class="trabajo__cargo">Enlace territorial del programa PIC</p>
+              <p class="trabajo__cargo" data-i18n="exp2.cargo">Enlace territorial del programa PIC</p>
               <ul class="trabajo__logros">
-                <li>
+                <li data-i18n="exp2.logro1">
                   Coordino la operación del programa en La Virginia entre la
                   universidad, las entidades municipales y los estudiantes.
                 </li>
-                <li>
+                <li data-i18n="exp2.logro2">
                   Hago seguimiento a actividades, cronogramas y compromisos para
                   cumplir los objetivos del programa.
                 </li>
@@ -380,23 +392,23 @@
           </li>
 
           <li class="trabajo">
-            <p class="trabajo__fecha">
+            <p class="trabajo__fecha" data-i18n-html="exp3.fecha">
               <time datetime="2023-10">Oct. 2023</time> –
               <time datetime="2024-10">oct. 2024</time>
             </p>
             <div class="trabajo__detalle">
               <h3 class="trabajo__empresa">ISA Intercolombia</h3>
-              <p class="trabajo__cargo">Profesional en desarrollo</p>
+              <p class="trabajo__cargo" data-i18n="exp3.cargo">Profesional en desarrollo</p>
               <ul class="trabajo__logros">
-                <li>
+                <li data-i18n="exp3.logro1">
                   Gestioné proyectos técnicos de distinta complejidad, incluidas
                   iniciativas del nodo LATAM.
                 </li>
-                <li>
+                <li data-i18n="exp3.logro2">
                   Atendí la mesa de ayuda en ServiceNow, cumpliendo acuerdos de
                   nivel de servicio (SLA y OLA).
                 </li>
-                <li>
+                <li data-i18n="exp3.logro3">
                   Trabajé con proveedores y equipos internos para alinear las
                   soluciones técnicas con los objetivos de la empresa.
                 </li>
@@ -405,20 +417,20 @@
           </li>
 
           <li class="trabajo">
-            <p class="trabajo__fecha">
+            <p class="trabajo__fecha" data-i18n-html="exp4.fecha">
               <time datetime="2023-01">Ene.</time> –
               <time datetime="2023-07">jul. 2023</time>
             </p>
             <div class="trabajo__detalle">
               <h3 class="trabajo__empresa">XM</h3>
-              <p class="trabajo__cargo">Practicante</p>
+              <p class="trabajo__cargo" data-i18n="exp4.cargo">Practicante</p>
               <ul class="trabajo__logros">
-                <li>
+                <li data-i18n="exp4.logro1">
                   Creé y mantuve tableros en Power BI para apoyar la toma de
                   decisiones.
                 </li>
-                <li>Consulté y administré datos en SQL Server.</li>
-                <li>
+                <li data-i18n="exp4.logro2">Consulté y administré datos en SQL Server.</li>
+                <li data-i18n="exp4.logro3">
                   Gestioné recursos en Azure y seguí proyectos con Azure DevOps.
                 </li>
               </ul>
@@ -427,22 +439,22 @@
         </ol>
       </section>
       <section id="formacion" class="formacion">
-        <h2 class="seccion__titulo">Formación</h2>
+        <h2 class="seccion__titulo" data-i18n="formacion.titulo">Formación</h2>
 
         <ol class="formacion__lista">
           <li class="estudio">
             <p class="estudio__fecha"><time datetime="2016">2016</time></p>
             <div class="estudio__tarjeta">
-              <p class="estudio__tipo">Técnico</p>
-              <h3 class="estudio__nombre">Técnico en Programación de Software</h3>
+              <p class="estudio__tipo" data-i18n="est1.tipo">Técnico</p>
+              <h3 class="estudio__nombre" data-i18n="est1.nombre">Técnico en Programación de Software</h3>
               <p class="estudio__entidad">SENA</p>
             </div>
           </li>
           <li class="estudio">
             <p class="estudio__fecha"><time datetime="2018">2018</time></p>
             <div class="estudio__tarjeta">
-              <p class="estudio__tipo">Idiomas</p>
-              <h3 class="estudio__nombre">
+              <p class="estudio__tipo" data-i18n="est2.tipo">Idiomas</p>
+              <h3 class="estudio__nombre" data-i18n="est2.nombre">
                 Certificado de aptitud ocupacional en inglés, nivel B2
               </h3>
               <p class="estudio__entidad">Centro Colombo Americano</p>
@@ -451,16 +463,16 @@
           <li class="estudio">
             <p class="estudio__fecha"><time datetime="2023">2023</time></p>
             <div class="estudio__tarjeta">
-              <p class="estudio__tipo">Pregrado</p>
-              <h3 class="estudio__nombre">Ingeniería de Sistemas y Computación</h3>
+              <p class="estudio__tipo" data-i18n="est3.tipo">Pregrado</p>
+              <h3 class="estudio__nombre" data-i18n="est3.nombre">Ingeniería de Sistemas y Computación</h3>
               <p class="estudio__entidad">Universidad Tecnológica de Pereira</p>
             </div>
           </li>
           <li class="estudio estudio--en-curso">
-            <p class="estudio__fecha">En curso</p>
+            <p class="estudio__fecha" data-i18n="formacion.enCurso">En curso</p>
             <div class="estudio__tarjeta">
-              <p class="estudio__tipo">Posgrado</p>
-              <h3 class="estudio__nombre">Máster en Visual Analytics y Big Data</h3>
+              <p class="estudio__tipo" data-i18n="est4.tipo">Posgrado</p>
+              <h3 class="estudio__nombre" data-i18n="est4.nombre">Máster en Visual Analytics y Big Data</h3>
               <p class="estudio__entidad">UNIR, Universidad Internacional de La Rioja</p>
             </div>
           </li>
@@ -468,21 +480,21 @@
       </section>
 
       <section id="certificaciones" class="certificaciones">
-        <h2 class="seccion__titulo">Certificaciones y cursos</h2>
+        <h2 class="seccion__titulo" data-i18n="cert.titulo">Certificaciones y cursos</h2>
 
         <div class="certificaciones__grupos">
           <div class="grupo">
-            <h3 class="grupo__titulo">Datos</h3>
+            <h3 class="grupo__titulo" data-i18n="cert.grupoDatos">Datos</h3>
             <ul class="grupo__lista">
               <li>
-                <span class="curso__nombre">Diplomado en Power BI</span>
+                <span class="curso__nombre" data-i18n="cert.powerbi">Diplomado en Power BI</span>
                 <span class="curso__entidad"
                   >Politécnico de Suramérica, 2025</span
                 >
               </li>
               <li>
                 <span class="curso__nombre"
-                  >Python para data science y big data</span
+                   data-i18n="cert.python">Python para data science y big data</span
                 >
                 <span class="curso__entidad">LinkedIn Learning, 2025</span>
               </li>
@@ -490,7 +502,7 @@
           </div>
 
           <div class="grupo">
-            <h3 class="grupo__titulo">Nube y desarrollo</h3>
+            <h3 class="grupo__titulo" data-i18n="cert.grupoNube">Nube y desarrollo</h3>
             <ul class="grupo__lista">
               <li>
                 <span class="curso__nombre"
@@ -500,7 +512,7 @@
               </li>
               <li>
                 <span class="curso__nombre"
-                  >Node.js: RestServer con Clean Architecture</span
+                   data-i18n="cert.node">Node.js: RestServer con Clean Architecture</span
                 >
                 <span class="curso__entidad">LinkedIn Learning, 2025</span>
               </li>
@@ -508,7 +520,7 @@
           </div>
 
           <div class="grupo">
-            <h3 class="grupo__titulo">Gestión y transformación digital</h3>
+            <h3 class="grupo__titulo" data-i18n="cert.grupoGestion">Gestión y transformación digital</h3>
             <ul class="grupo__lista">
               <li>
                 <span class="curso__nombre"
@@ -520,7 +532,7 @@
               </li>
               <li>
                 <span class="curso__nombre"
-                  >Formulación y evaluación de proyectos complejos</span
+                   data-i18n="cert.proyectos">Formulación y evaluación de proyectos complejos</span
                 >
                 <span class="curso__entidad"
                   >Universidad de los Andes, 2024</span
@@ -542,22 +554,22 @@
         <ul id="otros-cursos" class="certificaciones__otros" hidden>
           <li>Business Agility, EAFIT</li>
           <li>Cloud Digital Leader, Platzi</li>
-          <li>Introducción a AWS, Platzi</li>
-          <li>Análisis de datos con Power BI, Platzi</li>
+          <li data-i18n="cert.aws">Introducción a AWS, Platzi</li>
+          <li data-i18n="cert.analisis">Análisis de datos con Power BI, Platzi</li>
           <li>Frontend Developer, Platzi</li>
-          <li>Infraestructura en Azure (AZ-305), LinkedIn Learning</li>
-          <li>Microservicios con Docker, LinkedIn Learning</li>
-          <li>Spring Boot esencial, LinkedIn Learning</li>
-          <li>Fundamentos de la ciberseguridad, LinkedIn Learning</li>
+          <li data-i18n="cert.azure">Infraestructura en Azure (AZ-305), LinkedIn Learning</li>
+          <li data-i18n="cert.docker">Microservicios con Docker, LinkedIn Learning</li>
+          <li data-i18n="cert.spring">Spring Boot esencial, LinkedIn Learning</li>
+          <li data-i18n="cert.ciber">Fundamentos de la ciberseguridad, LinkedIn Learning</li>
         </ul>
       </section>
 
       <section id="contacto" class="contacto">
-        <h2 class="seccion__titulo">Contacto</h2>
+        <h2 class="seccion__titulo" data-i18n="contacto.titulo">Contacto</h2>
 
         <div class="contacto__contenido">
           <div class="contacto__info">
-            <p class="contacto__texto">
+            <p class="contacto__texto" data-i18n="contacto.texto">
               ¿Tienes una vacante, un proyecto o una pregunta? Escríbeme y te
               respondo pronto.
             </p>
@@ -615,21 +627,21 @@
             />
 
             <label class="formulario__campo">
-              Nombre
+              <span data-i18n="form.nombre">Nombre</span>
               <input type="text" name="name" autocomplete="name" required />
             </label>
 
             <label class="formulario__campo">
-              Correo
+              <span data-i18n="form.correo">Correo</span>
               <input type="email" name="email" autocomplete="email" required />
             </label>
 
             <label class="formulario__campo">
-              Mensaje
+              <span data-i18n="form.mensaje">Mensaje</span>
               <textarea name="message" rows="5" required></textarea>
             </label>
 
-            <button class="boton formulario__enviar" type="submit">
+            <button class="boton formulario__enviar" type="submit" data-i18n="form.enviar">
               Enviar mensaje
             </button>
             <p class="formulario__estado" aria-live="polite"></p>
@@ -669,7 +681,7 @@
               LinkedIn
             </a>
           </li>
-          <li><a href="#inicio">Volver arriba ↑</a></li>
+          <li><a href="#inicio" data-i18n="pie.arriba">Volver arriba ↑</a></li>
         </ul>
       </div>
     </footer>
