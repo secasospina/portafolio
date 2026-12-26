@@ -475,6 +475,7 @@ aplicarTema(raiz.dataset.tema);
 
 // ===== Idioma: español / inglés =====
 const botonIdioma = document.querySelector('.idioma');
+const textoIdioma = botonIdioma.querySelector('.idioma__texto');
 const descripcionPagina = document.querySelector('meta[name="description"]');
 
 // Traduce los elementos marcados dentro de un contenedor (la página o una tarjeta)
@@ -517,7 +518,7 @@ function aplicarIdioma(idioma) {
 
   document.title = t('meta.titulo');
   descripcionPagina.content = t('meta.descripcion');
-  botonIdioma.textContent = t('idioma.boton');
+  textoIdioma.textContent = t('idioma.boton');
   botonIdioma.setAttribute('aria-label', t('idioma.etiqueta'));
   actualizarBotonCursos();
   aplicarTema(raiz.dataset.tema);

@@ -102,6 +102,21 @@
         <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
         <circle cx="12" cy="9.5" r="2.5" />
       </symbol>
+      <symbol
+        id="icono-globo"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M2.5 12h19" />
+        <path
+          d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"
+        />
+      </symbol>
     </svg>
     <header class="header">
       <a class="header__logo" href="#inicio">
@@ -123,7 +138,8 @@
       </nav>
       <div class="header__acciones">
         <button class="idioma" type="button" aria-label="Cambiar a inglés">
-          EN
+          <svg class="icono" aria-hidden="true"><use href="#icono-globo"></use></svg>
+          <span class="idioma__texto">EN</span>
         </button>
         <button class="tema" type="button" aria-label="Activar modo claro">
         <svg

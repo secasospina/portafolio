@@ -164,12 +164,20 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* El botón de idioma muestra el idioma al que se cambia: "EN" o "ES" */
+/* El botón de idioma muestra un globo y el idioma al que se cambia: "EN" o "ES" */
 .idioma {
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.idioma .icono {
+  width: 18px;
+  height: 18px;
 }
 
 .tema svg {
@@ -1291,6 +1299,11 @@ a:focus-visible {
     height: 40px;
   }
 
+  .idioma {
+    width: auto;
+    padding: 0 10px;
+  }
+
   .red {
     max-width: 432px;
     height: 520px;
@@ -1314,6 +1327,18 @@ a:focus-visible {
   .red__nodo[data-nodo="postgresql"] {
     left: 16%;
     top: 74%;
+  }
+}
+
+/* Celulares angostos: logo y botón de idioma un poco más pequeños para no partir la fila */
+@media (max-width: 400px) {
+  .header__logo {
+    font-size: 16px;
+  }
+
+  .idioma {
+    gap: 4px;
+    padding: 0 8px;
   }
 }
 
